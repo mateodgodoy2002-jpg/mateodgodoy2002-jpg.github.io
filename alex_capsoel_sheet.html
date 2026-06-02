@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Capsoel — Dark Knight</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0b18;
+    --bg2: #160f22;
+    --bg3: #1e1530;
+    --panel: #1a1228;
+    --panel2: #221830;
+    --border: #3d2860;
+    --border2: #5e3d8a;
+    --gold: #c8952a;
+    --gold2: #e8b84b;
+    --gold3: #f5d06e;
+    --red: #7a1a3a;
+    --red2: #b82850;
+    --red3: #e03868;
+    --purple: #6a2aa0;
+    --purple2: #9b45c8;
+    --purple3: #cc70ee;
+    --cyan: #1e3a5a;
+    --cyan2: #3a8abf;
+    --text: #ecddf5;
+    --text2: #c4a8e0;
+    --text3: #8a6aaa;
+    --shadow: rgba(0,0,0,0.8);
+    --glow-red: 0 0 20px rgba(184,40,80,0.45);
+    --glow-gold: 0 0 20px rgba(200,149,42,0.4);
+    --glow-purple: 0 0 25px rgba(155,69,200,0.55);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IM Fell English', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(106,42,160,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 30% at 80% 100%, rgba(155,69,200,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 30% at 10% 60%, rgba(80,20,140,0.1) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(155,69,200,0.015) 2px, rgba(155,69,200,0.015) 4px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    text-align: center;
+    padding: 30px 20px 20px;
+    position: relative;
+    border-bottom: 2px solid var(--border2);
+    margin-bottom: 24px;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+  }
+  .char-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--gold2);
+    text-shadow: 0 0 40px rgba(200,149,42,0.6), 0 2px 4px black;
+    letter-spacing: 4px;
+    line-height: 1;
+  }
+  .char-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    color: var(--text3);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .char-sub span { color: var(--red3); }
+
+  /* ─── STAT GRID ─── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .stat-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--gold);
+    text-align: center;
+    padding: 10px 6px;
+    position: relative;
+  }
+  .stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold3), transparent);
+  }
+  .stat-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--text3);
+    text-transform: uppercase;
+  }
+  .stat-val {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold3);
+    line-height: 1.1;
+  }
+  .stat-mod {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--text2);
+  }
+
+  /* ─── TOP BARS ─── */
+  .top-bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .bar-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 14px;
+    position: relative;
+  }
+  .bar-panel.hp-panel { border-top: 2px solid var(--red2); }
+  .bar-panel.wod-panel { border-top: 2px solid var(--purple2); }
+  .bar-panel.ac-panel { border-top: 2px solid var(--cyan2); }
+
+  .bar-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+  .bar-title.red { color: var(--red3); }
+  .bar-title.purple { color: var(--purple3); }
+  .bar-title.cyan { color: var(--cyan2); }
+
+  .big-number {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .big-number.red { color: var(--red3); text-shadow: var(--glow-red); }
+  .big-number.purple { color: var(--purple3); text-shadow: var(--glow-purple); }
+  .big-number.gold { color: var(--gold2); text-shadow: var(--glow-gold); }
+
+  .hp-controls, .wod-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .ctrl-btn {
+    width: 28px; height: 28px;
+    background: var(--panel2);
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    font-family: 'Cinzel', serif;
+  }
+  .ctrl-btn:hover { background: var(--border2); color: var(--gold3); }
+  .ctrl-btn.red:hover { background: var(--red); color: white; }
+  .ctrl-btn.purple:hover { background: var(--purple); color: white; }
+
+  .ctrl-input {
+    width: 52px;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    padding: 4px;
+  }
+
+  .hp-bar {
+    height: 6px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .hp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--red3));
+    transition: width 0.4s ease;
+    box-shadow: 0 0 10px var(--red2);
+  }
+
+  .wod-pips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .pip {
+    width: 14px; height: 14px;
+    border: 1px solid var(--purple);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .pip.filled {
+    background: var(--purple3);
+    border-color: var(--purple3);
+    box-shadow: 0 0 8px var(--purple2);
+  }
+  .pip:hover { transform: scale(1.2); }
+
+  /* ─── REST BUTTONS ─── */
+  .rest-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .rest-btn {
+    flex: 1;
+    padding: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .rest-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(200,149,42,0.1));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .rest-btn:hover::before { opacity: 1; }
+  .rest-btn.short { border-top: 2px solid var(--gold); }
+  .rest-btn.long { border-top: 2px solid var(--red2); }
+  .rest-btn:hover { border-color: var(--gold2); color: var(--gold3); transform: translateY(-1px); }
+  .rest-btn .rest-icon { font-size: 1.2rem; display: block; margin-bottom: 2px; }
+
+  /* ─── MAIN GRID ─── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 16px;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold2);
+    border-bottom: 1px solid var(--border2);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: '';
+    width: 20px; height: 1px;
+    background: var(--gold2);
+  }
+
+  /* ─── EQUIPMENT ─── */
+  .equip-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border: 1px solid transparent;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .equip-item:hover { border-color: var(--border2); background: var(--panel2); }
+  .equip-item.active { border-color: var(--gold); background: rgba(200,149,42,0.05); }
+  .equip-item.active::before {
+    content: '✦';
+    position: absolute;
+    left: -8px;
+    color: var(--gold2);
+    font-size: 0.6rem;
+  }
+  .equip-toggle {
+    width: 20px; height: 20px;
+    border: 1px solid var(--border2);
+    background: var(--bg2);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .equip-toggle.on { background: var(--gold); border-color: var(--gold2); color: black; font-size: 0.7rem; }
+  .equip-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--text2);
+    flex: 1;
+  }
+  .equip-badge {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border: 1px solid;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+  }
+  .equip-badge.rare { color: var(--cyan2); border-color: var(--cyan2); }
+  .equip-badge.legendary { color: var(--gold2); border-color: var(--gold); }
+  .equip-badge.attune { color: var(--purple3); border-color: var(--purple2); }
+
+  .equip-detail {
+    display: none;
+    padding: 8px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: var(--text3);
+    line-height: 1.5;
+  }
+  .equip-detail.open { display: block; }
+  .equip-detail strong { color: var(--text2); font-style: normal; }
+
+  /* Tearulai charges */
+  .tearulai-charges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .charge-pip {
+    width: 12px; height: 12px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .charge-pip.filled { background: var(--gold2); box-shadow: 0 0 6px var(--gold); }
+
+  /* Metal Shell tracker */
+  .ability-tracker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .ability-pip {
+    width: 16px; height: 16px;
+    border: 1px solid var(--cyan2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ability-pip.used { background: var(--red); border-color: var(--red2); }
+
+  /* ─── ATTACKS ─── */
+  .attack-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 10px;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .attack-card:hover { border-left-color: var(--gold3); background: var(--panel2); }
+  .attack-card.disabled { opacity: 0.4; border-left-color: var(--border); pointer-events: none; }
+  .attack-card.dark { border-left-color: var(--purple2); }
+  .attack-card.dark:hover { border-left-color: var(--purple3); }
+  .attack-card.special { border-left-color: var(--red2); }
+
+  .attack-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--gold2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .attack-card.dark .attack-name { color: var(--purple3); }
+  .attack-card.special .attack-name { color: var(--red3); }
+  .attack-detail {
+    font-size: 0.78rem;
+    color: var(--text3);
+    margin-top: 4px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .attack-detail span { display: flex; align-items: center; gap: 4px; }
+  .attack-detail .val { color: var(--text2); }
+
+  .roll-badge {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border: 1px solid var(--border2);
+    color: var(--text3);
+    font-family: 'Cinzel', serif;
+  }
+  .roll-result {
+    margin-top: 6px;
+    padding: 6px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--gold3);
+    font-family: 'Cinzel', serif;
+    display: none;
+    text-align: center;
+  }
+  .roll-result.show { display: block; }
+
+  /* Darkside toggle */
+  .darkside-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .darkside-toggle.active {
+    border-color: var(--purple2);
+    background: rgba(90,31,110,0.15);
+    box-shadow: var(--glow-purple);
+  }
+  .darkside-icon { font-size: 1.4rem; transition: transform 0.3s; }
+  .darkside-toggle.active .darkside-icon { transform: scale(1.2); filter: drop-shadow(0 0 8px purple); }
+  .darkside-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    flex: 1;
+  }
+  .darkside-rounds {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--text3);
+  }
+  .darkside-rounds input {
+    width: 36px;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    color: var(--purple3);
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    padding: 2px;
+  }
+
+  /* ─── DARK ARTS ─── */
+  .dark-arts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .art-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--purple);
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .art-card:hover { border-left-color: var(--purple3); background: var(--panel2); }
+  .art-card.disabled { opacity: 0.3; pointer-events: none; }
+
+  .art-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--purple3);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .art-cost {
+    font-size: 0.65rem;
+    color: var(--text3);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .art-spell {
+    font-size: 0.7rem;
+    color: var(--text3);
+    margin-top: 2px;
+    font-style: italic;
+  }
+  .art-roll {
+    margin-top: 4px;
+    font-size: 0.7rem;
+    color: var(--gold3);
+    display: none;
+    font-family: 'Cinzel', serif;
+  }
+  .art-roll.show { display: block; }
+
+  /* Upcast section */
+  .upcast-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 6px;
+    background: rgba(90,31,110,0.1);
+    border: 1px solid var(--purple);
+    font-size: 0.75rem;
+    color: var(--text3);
+    font-family: 'Cinzel', serif;
+  }
+  .upcast-row label { flex: 1; }
+  .upcast-row input {
+    width: 40px;
+    background: var(--bg);
+    border: 1px solid var(--purple2);
+    color: var(--purple3);
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    padding: 2px;
+  }
+  .upcast-info { color: var(--purple3); font-size: 0.7rem; }
+
+  /* ─── FEATURES ─── */
+  .feature-item {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-item:last-child { border-bottom: none; }
+  .feature-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--gold2);
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .feature-desc {
+    font-size: 0.75rem;
+    color: var(--text3);
+    line-height: 1.5;
+  }
+
+  /* Curse tracker */
+  .curse-tracker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .curse-toggle {
+    padding: 4px 10px;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    color: var(--text3);
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .curse-toggle.active { background: var(--red); border-color: var(--red2); color: white; box-shadow: var(--glow-red); }
+  .curse-used {
+    font-size: 0.7rem;
+    color: var(--text3);
+    font-family: 'Cinzel', serif;
+  }
+  .curse-used.spent { color: var(--red2); text-decoration: line-through; }
+
+  /* ─── SAVES/SKILLS ─── */
+  .saves-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .save-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    font-size: 0.78rem;
+  }
+  .save-dot {
+    width: 8px; height: 8px;
+    border: 1px solid var(--border2);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .save-dot.prof { background: var(--gold2); border-color: var(--gold2); }
+  .save-name { color: var(--text3); flex: 1; }
+  .save-val { color: var(--text2); font-family: 'Cinzel', serif; font-size: 0.8rem; }
+  .save-val.prof { color: var(--gold2); }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    background: var(--panel2);
+    border: 1px solid var(--gold);
+    border-left: 3px solid var(--gold2);
+    padding: 10px 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--gold3);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 999;
+    max-width: 260px;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.warn { border-color: var(--red2); border-left-color: var(--red3); color: var(--red3); }
+
+  /* ─── MISC ─── */
+  .tag-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+  }
+  .tag {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border: 1px solid var(--border2);
+    color: var(--text3);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .tag.green { border-color: #2a5a3a; color: #4aaa6a; }
+  .tag.red { border-color: var(--red); color: var(--red3); }
+  .tag.purple { border-color: var(--purple2); color: var(--purple3); }
+  .tag.gold { border-color: var(--gold); color: var(--gold2); }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text3);
+    margin-top: 4px;
+  }
+  .info-row span { color: var(--text2); }
+
+  .full-width { grid-column: 1 / -1; }
+
+  @media (max-width: 700px) {
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+    .top-bars { grid-template-columns: 1fr; }
+    .main-grid { grid-template-columns: 1fr; }
+    .dark-arts-grid { grid-template-columns: 1fr; }
+    .char-name { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="char-name">Alex Capsoel</div>
+    <div class="char-sub">Dark Knight · <span>Dark Magus</span> · Nivel 15 · Farmer</div>
+    <div class="tag-row" style="justify-content:center;margin-top:10px;">
+      <span class="tag gold">Prof +5</span>
+      <span class="tag purple">Spell DC 18</span>
+      <span class="tag green">Resistencia B/P/S</span>
+      <span class="tag red">Sword of Sharpness</span>
+    </div>
+  </div>
+
+  <!-- ABILITY SCORES -->
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-label">STR</div><div class="stat-val">20</div><div class="stat-mod">+5</div></div>
+    <div class="stat-box"><div class="stat-label">DEX</div><div class="stat-val">10</div><div class="stat-mod">+0</div></div>
+    <div class="stat-box"><div class="stat-label">CON</div><div class="stat-val">14</div><div class="stat-mod">+2</div></div>
+    <div class="stat-box"><div class="stat-label">INT</div><div class="stat-val">10</div><div class="stat-mod">+0</div></div>
+    <div class="stat-box"><div class="stat-label">WIS</div><div class="stat-val">8</div><div class="stat-mod">−1</div></div>
+    <div class="stat-box"><div class="stat-label">CHA</div><div class="stat-val">20</div><div class="stat-mod">+5</div></div>
+  </div>
+
+  <!-- TOP BARS: HP / WOD / AC+INIT -->
+  <div class="top-bars">
+    <!-- HP -->
+    <div class="bar-panel hp-panel">
+      <div class="bar-title red">⚔ Hit Points</div>
+      <div class="big-number red" id="hp-display">152</div>
+      <div class="hp-controls">
+        <button class="ctrl-btn red" onclick="adjustHP(-1)">−</button>
+        <input class="ctrl-input" id="hp-adj" type="number" value="1" min="1">
+        <button class="ctrl-btn red" onclick="adjustHP(1)">+</button>
+        <span style="font-size:0.7rem;color:var(--text3);font-family:'Cinzel',serif">/ <span id="hp-max">152</span></span>
+      </div>
+      <div class="hp-bar"><div class="hp-bar-fill" id="hp-bar" style="width:100%"></div></div>
+      <div class="info-row">
+        <span>Hit Dice: <span>1d10 × 15</span></span>
+        <span id="hd-count" style="color:var(--gold2);cursor:pointer" onclick="useHitDie()">HD: 15/15 🎲</span>
+      </div>
+    </div>
+
+    <!-- WOD -->
+    <div class="bar-panel wod-panel">
+      <div class="bar-title purple">🌑 Well of Darkness</div>
+      <div style="display:flex;align-items:baseline;gap:8px;">
+        <div class="big-number purple" id="wod-display">20</div>
+        <span style="font-family:'Cinzel',serif;font-size:0.7rem;color:var(--text3)">/ <span id="wod-max">20</span></span>
+      </div>
+      <div class="wod-controls">
+        <button class="ctrl-btn purple" onclick="adjustWoD(-1)">−</button>
+        <input class="ctrl-input" id="wod-adj" type="number" value="1" min="1">
+        <button class="ctrl-btn purple" onclick="adjustWoD(1)">+</button>
+      </div>
+      <div class="wod-pips" id="wod-pips"></div>
+    </div>
+
+    <!-- AC / Initiative / Darkside damage -->
+    <div class="bar-panel ac-panel">
+      <div class="bar-title cyan">🛡 Combate</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <div style="font-family:'Cinzel',serif;font-size:0.6rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;">AC</div>
+          <div class="big-number gold" id="ac-display">21</div>
+          <div style="font-size:0.65rem;color:var(--text3);" id="ac-breakdown">Plate 18 + Escudo 2 + Def 1</div>
+        </div>
+        <div>
+          <div style="font-family:'Cinzel',serif;font-size:0.6rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;">Iniciativa</div>
+          <div class="big-number gold" id="init-display">+2</div>
+          <div style="font-size:0.65rem;color:var(--text3);" id="init-breakdown">DEX +0 + Escudo +2</div>
+        </div>
+      </div>
+      <div style="margin-top:8px;font-family:'Cinzel',serif;font-size:0.7rem;color:var(--text3);">
+        Darkside DMG: <span style="color:var(--purple3);">1d10 Necrótico</span> · <span style="color:var(--text3);">+5 CHA con Ravaging</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- REST BUTTONS -->
+  <div class="rest-row">
+    <button class="rest-btn short" onclick="shortRest()">
+      <span class="rest-icon">🌙</span>
+      Descanso Corto
+      <div style="font-size:0.65rem;color:var(--text3);margin-top:2px;">Burning Blood · Hit Dice</div>
+    </button>
+    <button class="rest-btn long" onclick="longRest()">
+      <span class="rest-icon">☀️</span>
+      Descanso Largo
+      <div style="font-size:0.65rem;color:var(--text3);margin-top:2px;">HP máx · WoD máx · Cargas Tearulai · Metal Shell</div>
+    </button>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- EQUIPMENT -->
+    <div class="section">
+      <div class="section-title">Equipamiento</div>
+      <div id="equip-list">
+        <!-- Tearulai -->
+        <div class="equip-item active" id="eq-tearulai" onclick="toggleEquip('tearulai')">
+          <div class="equip-toggle on" id="eq-tearulai-tog">✦</div>
+          <div class="equip-name">⚔ Tearulai (Longsword)</div>
+          <span class="equip-badge legendary">Muy Rara</span>
+          <span class="equip-badge attune">Sint.</span>
+        </div>
+        <div class="equip-detail open" id="eq-tearulai-det">
+          <strong>Sword of Sharpness</strong> · 1d8+5 tajo / Versátil 1d10+5<br>
+          Nat 20: +14 daño extra + d20 adicional (otro 20 = cercenar)<br>
+          <strong>Cargas (recupera 1d4+2/amanecer):</strong>
+          <div class="tearulai-charges" id="tearulai-charges"></div>
+          <div style="font-size:0.68rem;color:var(--text3);margin-top:4px;">
+            Fly (2) · Polymorph (3) · Transport via Plants (4)
+          </div>
+        </div>
+
+        <!-- Armor of Invulnerability -->
+        <div class="equip-item active" id="eq-armor" onclick="toggleEquip('armor')">
+          <div class="equip-toggle on" id="eq-armor-tog">✦</div>
+          <div class="equip-name">🛡 Armor of Invulnerability</div>
+          <span class="equip-badge legendary">Legendaria</span>
+          <span class="equip-badge attune">Sint.</span>
+        </div>
+        <div class="equip-detail open" id="eq-armor-det">
+          Plate AC 18 · <strong>Resist. permanente B/P/S</strong><br>
+          <strong>Metal Shell (1/amanecer):</strong>
+          <div class="ability-tracker">
+            <div class="ability-pip" id="metal-shell-pip" onclick="toggleMetalShell(event)"></div>
+            <span style="font-size:0.7rem;color:var(--text3);" id="metal-shell-txt">Disponible · Inmunidad B/P/S 10 min</span>
+          </div>
+        </div>
+
+        <!-- Shield of Silver Dragon -->
+        <div class="equip-item active" id="eq-shield" onclick="toggleEquip('shield')">
+          <div class="equip-toggle on" id="eq-shield-tog">✦</div>
+          <div class="equip-name">🐉 Shield of Silver Dragon</div>
+          <span class="equip-badge rare">Rara</span>
+          <span class="equip-badge attune">Sint.</span>
+        </div>
+        <div class="equip-detail open" id="eq-shield-det">
+          +2 AC · +2 Iniciativa (si no incapacitado)
+        </div>
+
+        <!-- Goggles -->
+        <div class="equip-item active" id="eq-goggles" onclick="toggleEquip('goggles')">
+          <div class="equip-toggle on" id="eq-goggles-tog">✦</div>
+          <div class="equip-name">🥽 Goggles of Night</div>
+          <span class="equip-badge rare">Infrecuente</span>
+        </div>
+        <div class="equip-detail" id="eq-goggles-det">
+          Darkvision 60ft (sin sintonización)
+        </div>
+
+        <!-- Dagger -->
+        <div class="equip-item active" id="eq-dagger" onclick="toggleEquip('dagger')">
+          <div class="equip-toggle on" id="eq-dagger-tog">✦</div>
+          <div class="equip-name">🗡 Dagger</div>
+        </div>
+        <div class="equip-detail" id="eq-dagger-det">1d4+5 perforante · Ligera, Arrojadiza</div>
+
+        <!-- Sickle -->
+        <div class="equip-item active" id="eq-sickle" onclick="toggleEquip('sickle')">
+          <div class="equip-toggle on" id="eq-sickle-tog">✦</div>
+          <div class="equip-name">🌿 Sickle</div>
+        </div>
+        <div class="equip-detail" id="eq-sickle-det">1d4+5 tajo · Ligera (background Farmer)</div>
+      </div>
+    </div>
+
+    <!-- ATTACKS -->
+    <div class="section">
+      <div class="section-title">Ataques & Acciones</div>
+
+      <!-- Darkside toggle -->
+      <div class="darkside-toggle" id="darkside-tog" onclick="toggleDarkside()">
+        <span class="darkside-icon">🌑</span>
+        <div>
+          <div class="darkside-label" style="color:var(--purple3);">DARKSIDE</div>
+          <div style="font-size:0.65rem;color:var(--text3);">1 WoD · Bonus Action · Ravaging: +5 CHA al daño</div>
+        </div>
+        <div class="darkside-rounds">
+          Rondas: <input type="number" id="darkside-rounds-inp" value="5" min="0" max="5" onclick="event.stopPropagation()">
+        </div>
+      </div>
+
+      <!-- Attack cards -->
+      <div id="attacks-container">
+        <div class="attack-card" id="atk-tearulai" onclick="rollAttack('tearulai')">
+          <div class="attack-name">⚔ Tearulai — Longsword <span class="roll-badge">Tirar</span></div>
+          <div class="attack-detail">
+            <span>Hit: <span class="val">+10</span></span>
+            <span>DMG: <span class="val" id="dmg-tearulai">1d8+5</span></span>
+            <span>Tipo: <span class="val">Tajo</span></span>
+          </div>
+          <div class="roll-result" id="roll-tearulai"></div>
+        </div>
+
+        <div class="attack-card" id="atk-tearulai-v" onclick="rollAttack('tearulai_v')">
+          <div class="attack-name">⚔ Tearulai — Versátil (2M) <span class="roll-badge">Tirar</span></div>
+          <div class="attack-detail">
+            <span>Hit: <span class="val">+10</span></span>
+            <span>DMG: <span class="val" id="dmg-tearulai-v">1d10+5</span></span>
+            <span>Tipo: <span class="val">Tajo</span></span>
+          </div>
+          <div class="roll-result" id="roll-tearulai_v"></div>
+        </div>
+
+        <div class="attack-card" id="atk-dagger" onclick="rollAttack('dagger')">
+          <div class="attack-name">🗡 Dagger <span class="roll-badge">Tirar</span></div>
+          <div class="attack-detail">
+            <span>Hit: <span class="val">+10</span></span>
+            <span>DMG: <span class="val">1d4+5</span></span>
+            <span>Tipo: <span class="val">Perforante</span></span>
+          </div>
+          <div class="roll-result" id="roll-dagger"></div>
+        </div>
+
+        <div class="attack-card dark" id="atk-darkside" onclick="rollAttack('darkside')">
+          <div class="attack-name">🌑 Darkside Bonus DMG <span class="roll-badge">Tirar</span></div>
+          <div class="attack-detail">
+            <span>DMG: <span class="val">1d10 + 5</span></span>
+            <span>Tipo: <span class="val">Necrótico</span></span>
+            <span style="color:var(--purple2)">Requiere Darkside activo</span>
+          </div>
+          <div class="roll-result" id="roll-darkside"></div>
+        </div>
+
+        <div class="attack-card special" id="atk-quietus" onclick="rollAttack('quietus')">
+          <div class="attack-name">💀 Quietus (Nivel 14) <span class="roll-badge">2 WoD</span></div>
+          <div class="attack-detail">
+            <span>Rango: <span class="val">10ft AoE</span></span>
+            <span>Extra: <span class="val">1 HD necrótico</span></span>
+            <span style="color:var(--red2)">Acción completa</span>
+          </div>
+          <div class="roll-result" id="roll-quietus"></div>
+        </div>
+
+        <div class="attack-card special" id="atk-blackest" onclick="rollAttack('blackest')">
+          <div class="attack-name">🌑 The Blackest Night <span class="roll-badge">1 HD · Bonus</span></div>
+          <div class="attack-detail">
+            <span>Rango: <span class="val">30ft</span></span>
+            <span>Efecto: <span class="val">THP = 1d10 + 5 CHA</span></span>
+            <span style="color:var(--cyan2)">Vos o aliado</span>
+          </div>
+          <div class="roll-result" id="roll-blackest"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DARK ARTS (full width) -->
+    <div class="section full-width">
+      <div class="section-title">🔮 Dark Arts — Dark Magus</div>
+
+      <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px;">
+        <div style="font-size:0.75rem;color:var(--text3);">
+          Artes conocidas: <span style="color:var(--gold2);">5</span> (3° + 6° + 11° + 17°) · Cantrip: <em style="color:var(--purple3);">Toll the Dead</em>
+        </div>
+        <div style="font-size:0.75rem;color:var(--text3);">
+          WoD máx por hechizo: <span style="color:var(--gold2);">6</span> (nivel 13-16)
+        </div>
+        <div class="upcast-row" style="flex:1;min-width:220px;">
+          <label>Upcast +</label>
+          <input type="number" id="upcast-extra" value="0" min="0" max="4" onchange="updateUpcast()">
+          <span class="upcast-info" id="upcast-info">coste base</span>
+        </div>
+      </div>
+
+      <div class="dark-arts-grid" id="dark-arts-grid">
+        <!-- Cards generated by JS -->
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="section">
+      <div class="section-title">Features Clave</div>
+
+      <!-- Curse of the Abyss -->
+      <div class="feature-item">
+        <div class="feature-name">
+          ☠ Curse of the Abyss (Nivel 10)
+          <div class="curse-tracker">
+            <button class="curse-toggle" id="curse-toggle" onclick="toggleCurse()">INACTIVA</button>
+            <span class="curse-used" id="curse-used">1/descanso largo</span>
+          </div>
+        </div>
+        <div class="feature-desc">
+          Bonus Action · Maldición 1 min · +5 daño (Prof) · Crits en 19-20 · Al morir el objetivo: recuperás HP = nivel 15 + CHA + 1 WoD
+        </div>
+      </div>
+
+      <!-- Fight or Flight -->
+      <div class="feature-item">
+        <div class="feature-name">⚡ Fight or Flight (Nivel 9)</div>
+        <div class="feature-desc">
+          2 WoD → Cause Fear <em>o</em> Compelled Duel (Spell DC 18 · Spell Atk +10)
+          <div style="margin-top:4px;display:flex;gap:8px;">
+            <button class="curse-toggle" onclick="spendWoD(2,'Fight or Flight')">Gastar 2 WoD</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Abyssal Communion -->
+      <div class="feature-item">
+        <div class="feature-name">🔗 Abyssal Communion (Nivel 13)</div>
+        <div class="feature-desc">
+          6 WoD → Rary's Telepathic Bond
+          <div style="margin-top:4px;">
+            <button class="curse-toggle" onclick="spendWoD(6,'Abyssal Communion')">Gastar 6 WoD</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark Mind -->
+      <div class="feature-item">
+        <div class="feature-name">🧠 Dark Mind (Nivel 15) <span style="color:#4aaa6a;font-size:0.7rem;">✦ ACTIVO</span></div>
+        <div class="feature-desc">Proficiencia en tiradas de Sabiduría. WIS save: <strong style="color:var(--gold2)">+4</strong> (−1 + 5 prof)</div>
+      </div>
+
+      <!-- Stalwart Soul -->
+      <div class="feature-item">
+        <div class="feature-name">💚 Stalwart Soul (Nivel 18) <span style="color:var(--text3);font-size:0.7rem;">— Nivel 18</span></div>
+        <div class="feature-desc">Al inicio de turno, si HP ≤ 76: recuperás 5 + CON (+2) = <strong style="color:var(--gold2)">7 HP</strong> automático.</div>
+      </div>
+    </div>
+
+    <!-- SAVES & SKILLS -->
+    <div class="section">
+      <div class="section-title">Tiradas de Salvación</div>
+      <div class="saves-row">
+        <div class="save-item"><div class="save-dot prof"></div><div class="save-name">Constitución</div><div class="save-val prof">+7</div></div>
+        <div class="save-item"><div class="save-dot prof"></div><div class="save-name">Carisma</div><div class="save-val prof">+10</div></div>
+        <div class="save-item"><div class="save-dot"></div><div class="save-name">Fuerza</div><div class="save-val">+5</div></div>
+        <div class="save-item"><div class="save-dot"></div><div class="save-name">Destreza</div><div class="save-val">+0</div></div>
+        <div class="save-item"><div class="save-dot"></div><div class="save-name">Inteligencia</div><div class="save-val">+0</div></div>
+        <div class="save-item"><div class="save-dot prof"></div><div class="save-name">Sabiduría <span style="font-size:0.6rem;color:#4aaa6a;">Dark Mind</span></div><div class="save-val prof">+4</div></div>
+      </div>
+
+      <div class="section-title" style="margin-top:14px;">Habilidades</div>
+      <div class="saves-row">
+        <div class="save-item"><div class="save-dot prof"></div><div class="save-name">Intimidación</div><div class="save-val prof">+10</div></div>
+        <div class="save-item"><div class="save-dot prof"></div><div class="save-name">Supervivencia</div><div class="save-val prof">+4</div></div>
+        <div class="save-item"><div class="save-dot prof"></div><div class="save-name">Trato c/ Animales</div><div class="save-val prof">+4</div></div>
+        <div class="save-item"><div class="save-dot prof"></div><div class="save-name">Naturaleza</div><div class="save-val prof">+5</div></div>
+        <div class="save-item"><div class="save-dot"></div><div class="save-name">Atletismo</div><div class="save-val">+5</div></div>
+        <div class="save-item"><div class="save-dot"></div><div class="save-name">Percepción Pas.</div><div class="save-val">9</div></div>
+      </div>
+
+      <div class="section-title" style="margin-top:14px;">Tearulai — Cargos</div>
+      <div style="font-size:0.75rem;color:var(--text3);margin-bottom:6px;">Recupera 1d4+2 al amanecer (3–6)</div>
+      <div id="tearulai-charges-section">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+          <div>
+            <div style="font-size:0.7rem;color:var(--text3);font-family:'Cinzel',serif;">Fly (2c)</div>
+            <div class="tearulai-charges" id="tc-fly"></div>
+          </div>
+          <div>
+            <div style="font-size:0.7rem;color:var(--text3);font-family:'Cinzel',serif;">Polymorph (3c)</div>
+            <div class="tearulai-charges" id="tc-poly"></div>
+          </div>
+          <div>
+            <div style="font-size:0.7rem;color:var(--text3);font-family:'Cinzel',serif;">TvP (4c)</div>
+            <div class="tearulai-charges" id="tc-tvp"></div>
+          </div>
+        </div>
+        <div id="tearulai-total" style="margin-top:6px;font-size:0.72rem;font-family:'Cinzel',serif;color:var(--gold2);"></div>
+      </div>
+    </div>
+
+  </div><!-- end main-grid -->
+</div><!-- end container -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STATE ───
+const state = {
+  hp: 152, hpMax: 152,
+  wod: 20, wodMax: 20,
+  hitDice: 15, hitDiceMax: 15,
+  darksideActive: false,
+  curseActive: false, curseUsed: false,
+  metalShellUsed: false,
+  equip: { tearulai: true, armor: true, shield: true, goggles: true, dagger: true, sickle: true },
+  tearulaiFly: 2, tearulaiPoly: 3, tearulaiTvp: 4, tearulaiMax: 6,
+  selectedArts: []
+};
+
+// ─── DARK ARTS DATA ───
+const darkArts = [
+  { id: 'scourge',    name: 'Scourge',          cost: 1, spell: 'Hex',               dice: '1d6', type: 'Necrótico', dmgNote: 'Adicional por ataque' },
+  { id: 'unleash',    name: 'Unleash',           cost: 1, spell: 'Arms of Hadar',    dice: '2d6', type: 'Necrótico', dmgNote: '10ft AoE' },
+  { id: 'unmend',     name: 'Unmend',            cost: 1, spell: 'Magic Missile',    dice: '3×1d4+1', type: 'Fuerza', dmgNote: '3 proyectiles' },
+  { id: 'damning',    name: 'Damning Curse',     cost: 1, spell: 'Bane',             dice: '1d4', type: 'Penalización', dmgNote: '-1d4 TS/ataques' },
+  { id: 'reprisal',   name: 'Reprisal',          cost: 2, spell: 'Hellish Rebuke',   dice: '2d10', type: 'Necrótico', dmgNote: 'Reacción vs daño recibido' },
+  { id: 'creeping',   name: 'Creeping Darkness', cost: 2, spell: 'Darkness',         dice: '—', type: 'Utilidad', dmgNote: '15ft radio, 10 min' },
+  { id: 'delirium',   name: 'Delirium',          cost: 2, spell: 'Suggestion',       dice: '—', type: 'Control', dmgNote: 'DC 18 SAB' },
+  { id: 'darkdance',  name: 'Dark Dance',        cost: 2, spell: 'Mirror Image',     dice: '—', type: 'Defensa', dmgNote: '3 copias, 1 min' },
+  { id: 'edge',       name: 'Edge of Shadow',    cost: 2, spell: 'Shatter',          dice: '3d8', type: 'Trueno', dmgNote: '10ft radio · DC 18 CON' },
+  { id: 'powerslash', name: 'Power Slash',       cost: 3, spell: 'Elemental Weapon', dice: '2d4', type: 'Bonif. arma', dmgNote: '+2 ataque, 6°+ req.', minLevel: 6 },
+  { id: 'salted',     name: 'Salted Earth',      cost: 3, spell: 'Hunger of Hadar',  dice: '2d6', type: 'Frío/Ácido', dmgNote: '20ft esfera · ceguera', minLevel: 6 },
+  { id: 'syphon',     name: 'Syphon Touch',      cost: 3, spell: 'Vampiric Touch',   dice: '3d6', type: 'Necrótico', dmgNote: 'Recuperás mitad', minLevel: 6 },
+  { id: 'darkpass',   name: 'Dark Passenger',    cost: 3, spell: 'Lightning Bolt',   dice: '8d6', type: 'Necrótico', dmgNote: '100ft línea · DC 18 DES', minLevel: 11 },
+  { id: 'helter',     name: 'Helter Skelter',    cost: 4, spell: 'Hypnotic Pattern', dice: '—', type: 'Control', dmgNote: 'Incapacita · 30ft cubo', minLevel: 11 },
+  { id: 'shadowskin', name: 'Shadow Skin',       cost: 4, spell: 'Shadow of Moil',  dice: '2d8', type: 'Necrótico', dmgNote: 'Oscuridad + resist. + contraataque', minLevel: 11 },
+  { id: 'flood',      name: 'Flood of Darkness', cost: 6, spell: 'Neg. Energy Flood',dice: '4d8', type: 'Necrótico', dmgNote: '60ft · zombi si muere', minLevel: 17 },
+  { id: 'abydrain',   name: 'Abyssal Drain',     cost: 6, spell: 'Contagion',        dice: '—', type: 'Maldición', dmgNote: '3 fallos → plaga', minLevel: 17 },
+  { id: 'shadowwall', name: 'Shadow Wall',       cost: 6, spell: 'Wall of Force',    dice: '—', type: 'Utilidad', dmgNote: 'Pared indestructible', minLevel: 17 },
+];
+
+// ─── INIT ───
+document.addEventListener('DOMContentLoaded', () => {
+  renderWodPips();
+  renderDarkArts();
+  renderTearulaiCharges();
+  updateACandInit();
+  updateAttacks();
+});
+
+// ─── HP ───
+function adjustHP(dir) {
+  const adj = parseInt(document.getElementById('hp-adj').value) || 1;
+  state.hp = Math.max(0, Math.min(state.hpMax, state.hp + dir * adj));
+  updateHPDisplay();
+}
+function updateHPDisplay() {
+  document.getElementById('hp-display').textContent = state.hp;
+  const pct = (state.hp / state.hpMax * 100).toFixed(1);
+  document.getElementById('hp-bar').style.width = pct + '%';
+  const fill = document.getElementById('hp-bar');
+  if (state.hp / state.hpMax < 0.25) fill.style.background = 'linear-gradient(90deg, #4a0000, #8b1a2a)';
+  else if (state.hp / state.hpMax < 0.5) fill.style.background = 'linear-gradient(90deg, #8b1a2a, #c42840)';
+  else fill.style.background = 'linear-gradient(90deg, var(--red), var(--red3))';
+}
+
+// ─── HIT DIE ───
+function useHitDie() {
+  if (state.hitDice <= 0) { showToast('¡Sin Hit Dice disponibles!', true); return; }
+  const roll = Math.floor(Math.random() * 10) + 1;
+  const total = roll + 2; // CON mod
+  state.hitDice--;
+  state.hp = Math.min(state.hpMax, state.hp + total);
+  document.getElementById('hd-count').textContent = `HD: ${state.hitDice}/${state.hitDiceMax} 🎲`;
+  updateHPDisplay();
+  showToast(`Hit Die: d10 [${roll}] + 2 CON = ${total} HP recuperados`);
+}
+
+// ─── WOD ───
+function adjustWoD(dir) {
+  const adj = parseInt(document.getElementById('wod-adj').value) || 1;
+  state.wod = Math.max(0, Math.min(state.wodMax, state.wod + dir * adj));
+  updateWoDDisplay();
+}
+function spendWoD(amount, name) {
+  if (state.wod < amount) { showToast(`¡No tenés ${amount} WoD para ${name}!`, true); return; }
+  state.wod -= amount;
+  updateWoDDisplay();
+  showToast(`${name}: −${amount} WoD (quedan ${state.wod})`);
+}
+function updateWoDDisplay() {
+  document.getElementById('wod-display').textContent = state.wod;
+  renderWodPips();
+  updateDarkArtsAvailability();
+}
+function renderWodPips() {
+  const container = document.getElementById('wod-pips');
+  container.innerHTML = '';
+  for (let i = 0; i < state.wodMax; i++) {
+    const pip = document.createElement('div');
+    pip.className = 'pip' + (i < state.wod ? ' filled' : '');
+    pip.onclick = () => { state.wod = i < state.wod ? i : i + 1; updateWoDDisplay(); };
+    container.appendChild(pip);
+  }
+}
+
+// ─── DARKSIDE ───
+function toggleDarkside() {
+  if (!state.darksideActive && state.wod < 1) { showToast('¡Sin WoD para Darkside!', true); return; }
+  if (!state.darksideActive) { state.wod--; updateWoDDisplay(); }
+  state.darksideActive = !state.darksideActive;
+  const tog = document.getElementById('darkside-tog');
+  tog.classList.toggle('active', state.darksideActive);
+  updateAttacks();
+  showToast(state.darksideActive ? '🌑 Darkside ACTIVADO — +1d10+5 necrótico' : 'Darkside desactivado');
+}
+
+// ─── CURSE ───
+function toggleCurse() {
+  if (state.curseUsed && !state.curseActive) { showToast('Curse gastada — necesitás descanso largo', true); return; }
+  state.curseActive = !state.curseActive;
+  if (state.curseActive) state.curseUsed = true;
+  document.getElementById('curse-toggle').textContent = state.curseActive ? 'ACTIVA' : 'INACTIVA';
+  document.getElementById('curse-toggle').classList.toggle('active', state.curseActive);
+  const usedEl = document.getElementById('curse-used');
+  usedEl.textContent = state.curseUsed ? '✗ Usada este día' : '1/descanso largo';
+  usedEl.classList.toggle('spent', state.curseUsed && !state.curseActive);
+  showToast(state.curseActive ? '☠ Curse activa: crit 19-20, +5 daño al objetivo' : 'Curse desactivada');
+}
+
+// ─── METAL SHELL ───
+function toggleMetalShell(e) {
+  e.stopPropagation();
+  if (state.metalShellUsed) return;
+  state.metalShellUsed = true;
+  document.getElementById('metal-shell-pip').classList.add('used');
+  document.getElementById('metal-shell-txt').textContent = 'USADA — recupera al amanecer';
+  showToast('Metal Shell activada — Inmunidad B/P/S 10 min');
+}
+
+// ─── EQUIP TOGGLE ───
+function toggleEquip(id) {
+  state.equip[id] = !state.equip[id];
+  const item = document.getElementById(`eq-${id}`);
+  const tog = document.getElementById(`eq-${id}-tog`);
+  const det = document.getElementById(`eq-${id}-det`);
+  item.classList.toggle('active', state.equip[id]);
+  tog.classList.toggle('on', state.equip[id]);
+  tog.textContent = state.equip[id] ? '✦' : '';
+  det.classList.toggle('open', state.equip[id]);
+  updateACandInit();
+  updateAttacks();
+}
+
+// ─── AC & INIT ───
+function updateACandInit() {
+  let ac = 10; let init = 0;
+  if (state.equip.armor) ac += 9; // base 10 → plate 18 = +8 net, plus defense fighting style
+  else { ac += 0; }
+  // Actually: base AC starts from armor:
+  let baseAC = state.equip.armor ? 18 : 10;
+  let shieldAC = state.equip.shield ? 2 : 0;
+  let defStyle = state.equip.armor ? 1 : 0; // Defense fighting style only with armor
+  ac = baseAC + shieldAC + defStyle;
+  init = 0 + (state.equip.shield ? 2 : 0); // DEX 0 + shield +2
+  document.getElementById('ac-display').textContent = ac;
+  document.getElementById('init-display').textContent = (init >= 0 ? '+' : '') + init;
+  let acBreak = [];
+  if (state.equip.armor) acBreak.push('Plate 18');
+  if (state.equip.shield) acBreak.push('Escudo +2');
+  if (state.equip.armor) acBreak.push('Def +1');
+  document.getElementById('ac-breakdown').textContent = acBreak.join(' + ') || 'Sin armadura';
+  document.getElementById('init-breakdown').textContent = state.equip.shield ? 'DEX +0 + Escudo +2' : 'DEX +0';
+}
+
+// ─── ATTACKS ───
+function updateAttacks() {
+  const hasTearulai = state.equip.tearulai;
+  const hasDagger = state.equip.dagger;
+  const ds = state.darksideActive;
+  const curse = state.curseActive;
+
+  document.getElementById('atk-tearulai').classList.toggle('disabled', !hasTearulai);
+  document.getElementById('atk-tearulai-v').classList.toggle('disabled', !hasTearulai);
+  document.getElementById('atk-dagger').classList.toggle('disabled', !hasDagger);
+  document.getElementById('atk-darkside').classList.toggle('disabled', !ds);
+  
+  // Hit bonus: +5 STR + 5 Prof
+  const hitBonus = '+10' + (curse ? ' (+5 daño)' : '');
+  document.getElementById('dmg-tearulai').textContent = '1d8+5' + (curse ? '+5' : '');
+  document.getElementById('dmg-tearulai-v').textContent = '1d10+5' + (curse ? '+5' : '');
+}
+
+// ─── ROLL FUNCTIONS ───
+function rollD(sides) { return Math.floor(Math.random() * sides) + 1; }
+function rollAttack(id) {
+  const crit = state.curseActive;
+  let result = '';
+  
+  if (id === 'tearulai') {
+    const hit = rollD(20);
+    const isCrit = hit === 20 || (crit && hit === 19);
+    const dmg = rollD(8) + 5 + (isCrit ? rollD(8) + 14 : 0) + (state.curseActive ? 5 : 0);
+    const ds = state.darksideActive ? (rollD(10) + 5) : 0;
+    result = `d20: [${hit}]${isCrit ? ' ⚡CRIT!' : ''} | DMG: ${dmg} tajo${ds ? ` + ${ds} necrótico (Darkside)` : ''}${isCrit ? ' + ¡cercenar posible!' : ''}`;
+  } else if (id === 'tearulai_v') {
+    const hit = rollD(20);
+    const isCrit = hit === 20 || (crit && hit === 19);
+    const dmg = rollD(10) + 5 + (isCrit ? rollD(10) + 14 : 0) + (state.curseActive ? 5 : 0);
+    const ds = state.darksideActive ? (rollD(10) + 5) : 0;
+    result = `d20: [${hit}]${isCrit ? ' ⚡CRIT!' : ''} | DMG: ${dmg} tajo${ds ? ` + ${ds} necrótico (Darkside)` : ''}`;
+  } else if (id === 'dagger') {
+    const hit = rollD(20); const dmg = rollD(4) + 5;
+    result = `d20: [${hit}] | DMG: ${dmg} perforante`;
+  } else if (id === 'darkside') {
+    if (!state.darksideActive) return;
+    const dmg = rollD(10) + 5;
+    result = `Darkside: ${dmg} necrótico`;
+  } else if (id === 'quietus') {
+    if (state.wod < 2) { showToast('¡Sin WoD para Quietus!', true); return; }
+    state.wod -= 2; updateWoDDisplay();
+    const hd = rollD(10); const dmg = hd;
+    result = `Quietus: ataque × todos en 10ft | Extra necrótico: ${dmg} (1d10 HD)`;
+  } else if (id === 'blackest') {
+    const hd = rollD(10); const thp = hd + 5;
+    state.hitDice = Math.max(0, state.hitDice - 1);
+    document.getElementById('hd-count').textContent = `HD: ${state.hitDice}/${state.hitDiceMax} 🎲`;
+    result = `THP otorgados: ${thp} (d10[${hd}] + 5 CHA)`;
+  }
+
+  const el = document.getElementById(`roll-${id}`);
+  if (el) { el.textContent = result; el.classList.add('show'); }
+  showToast(result.length > 60 ? result.substring(0, 60) + '…' : result);
+}
+
+// ─── DARK ARTS ───
+function renderDarkArts() {
+  const container = document.getElementById('dark-arts-grid');
+  container.innerHTML = '';
+  const currentLevel = 15;
+  const upcast = parseInt(document.getElementById('upcast-extra').value) || 0;
+  const maxSpend = 6; // nivel 13-16
+
+  darkArts.forEach(art => {
+    const available = (!art.minLevel || art.minLevel <= currentLevel);
+    const totalCost = art.cost + upcast;
+    const canAfford = state.wod >= totalCost && totalCost <= maxSpend;
+
+    const card = document.createElement('div');
+    card.className = 'art-card' + ((!available || !canAfford) ? ' disabled' : '');
+    card.id = `art-${art.id}`;
+
+    card.innerHTML = `
+      <div class="art-name">
+        <span>${art.name}</span>
+        <span class="art-cost">${totalCost > art.cost ? art.cost+'+'+upcast+'='+totalCost : art.cost} WoD</span>
+      </div>
+      <div class="art-spell">${art.spell} · ${art.type}</div>
+      <div class="art-spell" style="color:var(--text2)">${art.dmgNote}${art.dice !== '—' ? ' · ' + (upcast > 0 ? upcastDice(art, upcast) : art.dice) : ''}</div>
+      <div class="art-roll" id="art-roll-${art.id}"></div>
+    `;
+    card.onclick = () => castArt(art, totalCost);
+    container.appendChild(card);
+  });
+}
+
+function upcastDice(art, extra) {
+  // Simple upcast estimation for dmg dice
+  if (!art.dice || art.dice === '—') return '—';
+  // Parse dice like "3d6", "2d8" and add dice per level
+  const m = art.dice.match(/(\d+)d(\d+)/);
+  if (!m) return art.dice;
+  const newCount = parseInt(m[1]) + extra;
+  return `${newCount}d${m[2]}`;
+}
+
+function updateUpcast() {
+  const v = parseInt(document.getElementById('upcast-extra').value) || 0;
+  const maxSpend = 6;
+  document.getElementById('upcast-info').textContent = v > 0 ? `+${v} nivel (máx 6 WoD total)` : 'coste base';
+  renderDarkArts();
+}
+
+function castArt(art, totalCost) {
+  if (state.wod < totalCost) { showToast(`¡No tenés ${totalCost} WoD para ${art.name}!`, true); return; }
+  state.wod -= totalCost;
+  updateWoDDisplay();
+
+  let rollText = '';
+  if (art.dice && art.dice !== '—') {
+    const upcast = parseInt(document.getElementById('upcast-extra').value) || 0;
+    const m = art.dice.match(/(\d+)d(\d+)/);
+    if (m) {
+      const count = parseInt(m[1]) + upcast;
+      const sides = parseInt(m[2]);
+      let total = 0;
+      const rolls = [];
+      for (let i = 0; i < count; i++) { const r = rollD(sides); rolls.push(r); total += r; }
+      rollText = `${art.spell}: [${rolls.join('+')}] = ${total} ${art.type}`;
+    } else if (art.dice.includes('×')) {
+      // Magic missile style
+      const rolls = [rollD(4)+1, rollD(4)+1, rollD(4)+1];
+      rollText = `${art.spell}: ${rolls.join(' / ')} = ${rolls.reduce((a,b)=>a+b,0)} Fuerza`;
+    }
+  } else {
+    rollText = `${art.spell} lanzado · DC 18`;
+  }
+
+  const el = document.getElementById(`art-roll-${art.id}`);
+  if (el) { el.textContent = rollText; el.classList.add('show'); }
+  showToast(`−${totalCost} WoD · ${rollText || art.name + ' lanzado'}`);
+}
+
+// ─── TEARULAI CHARGES ───
+function renderTearulaiCharges() {
+  renderChargeGroup('tc-fly', state.tearulaiFly, 2, 'fly');
+  renderChargeGroup('tc-poly', state.tearulaiPoly, 3, 'poly');
+  renderChargeGroup('tc-tvp', state.tearulaiTvp, 4, 'tvp');
+  // Main detail section
+  const main = document.getElementById('tearulai-charges');
+  if (main) {
+    main.innerHTML = '';
+    for (let i = 0; i < state.tearulaiMax; i++) {
+      const p = document.createElement('div');
+      p.className = 'charge-pip' + (i < (state.tearulaiFly + state.tearulaiPoly + state.tearulaiTvp) ? '' : '');
+      main.appendChild(p);
+    }
+  }
+  const used = state.tearulaiMax - state.tearulaiFly - state.tearulaiPoly - state.tearulaiTvp;
+  document.getElementById('tearulai-total').textContent = `Total: ${state.tearulaiMax - used}/${state.tearulaiMax} cargas`;
+}
+
+function renderChargeGroup(containerId, current, max, key) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = '';
+  for (let i = 0; i < max; i++) {
+    const p = document.createElement('div');
+    p.className = 'charge-pip' + (i < current ? ' filled' : '');
+    p.onclick = () => {
+      if (key === 'fly') state.tearulaiFly = i < current ? i : i + 1;
+      if (key === 'poly') state.tearulaiPoly = i < current ? i : i + 1;
+      if (key === 'tvp') state.tearulaiTvp = i < current ? i : i + 1;
+      renderTearulaiCharges();
+    };
+    el.appendChild(p);
+  }
+}
+
+// ─── RESTS ───
+function shortRest() {
+  // Burning Blood: spend hit die, recover WoD
+  if (state.hitDice <= 0) { showToast('Sin Hit Dice para descanso corto', true); return; }
+  const roll = rollD(10);
+  const wodGain = Math.min(roll, state.wodMax - state.wod);
+  state.wod = Math.min(state.wodMax, state.wod + roll);
+  state.hitDice = Math.max(0, state.hitDice - 1);
+  document.getElementById('hd-count').textContent = `HD: ${state.hitDice}/${state.hitDiceMax} 🎲`;
+  updateWoDDisplay();
+  showToast(`🌙 Descanso Corto · Burning Blood: 1d10[${roll}] → +${wodGain} WoD`);
+}
+
+function longRest() {
+  state.hp = state.hpMax;
+  state.wod = state.wodMax;
+  state.hitDice = Math.min(state.hitDiceMax, state.hitDice + Math.floor(state.hitDiceMax / 2));
+  state.darksideActive = false;
+  state.curseActive = false;
+  state.curseUsed = false;
+  state.metalShellUsed = false;
+  const tdRoll = rollD(4) + 2;
+  state.tearulaiFly = Math.min(2, state.tearulaiFly + tdRoll);
+  state.tearulaiPoly = Math.min(3, state.tearulaiPoly + tdRoll);
+  state.tearulaiTvp = Math.min(4, state.tearulaiTvp + tdRoll);
+
+  updateHPDisplay();
+  updateWoDDisplay();
+  document.getElementById('hd-count').textContent = `HD: ${state.hitDice}/${state.hitDiceMax} 🎲`;
+  document.getElementById('darkside-tog').classList.remove('active');
+  document.getElementById('curse-toggle').textContent = 'INACTIVA';
+  document.getElementById('curse-toggle').classList.remove('active');
+  document.getElementById('curse-used').textContent = '1/descanso largo';
+  document.getElementById('curse-used').classList.remove('spent');
+  document.getElementById('metal-shell-pip').classList.remove('used');
+  document.getElementById('metal-shell-txt').textContent = 'Disponible · Inmunidad B/P/S 10 min';
+  renderTearulaiCharges();
+  renderDarkArts();
+  updateAttacks();
+  showToast(`☀️ Descanso Largo · HP/WoD restaurados · Tearulai +${tdRoll} cargas`);
+}
+
+// ─── TOAST ───
+function showToast(msg, warn = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (warn ? ' warn' : '');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
